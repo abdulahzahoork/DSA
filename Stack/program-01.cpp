@@ -2,47 +2,69 @@
 
 #include <iostream>
 using namespace std;
+#define SIZE 5
 
-int main() {
-    const int SIZE = 5;
-    int stack[SIZE];
-    int top = -1;
-    
-    // push operation
+class Stack {
+private: 
+    int arr[SIZE];
+    int top;
 
-    if (top == SIZE-1) {
-        cout << "Stack Overflow" << endl;
-    } else {
-        top++;
-        stack[top] = 10; 
-        cout << "Pushed: " << stack[top] << endl;
+public: 
+    Stack() {
+        top = -1;
     }
 
-    // pop operation
-    if (top == -1) {
-        cout << "Stack Underflow" << endl;
-    } else {
-        cout << "Popped: " << stack[top] << endl;
+    // Insert element
+    void push(int x) {
+        if (top == SIZE-1) {
+            cout << "Stack Overflow" << endl;
+            return;
+        } 
+
+        arr[++top] = x;
+    }
+
+    // Remove element
+    void pop() {
+        if (top == -1) {
+            cout << "Stack Underflow" << endl;
+            return;
+        }
+
         top--;
     }
 
-    // peek operation
-    if (top == -1) {
-        cout << "Stack is empty" << endl;
-    } else {
-        cout << "Top element: " << stack[top] << endl;
-    }
+    // Get the top element
 
-    // display 
-    if (top == -1) {
-        cout << "Stack is empty" << endl;
-    } else {
-        cout << "Stack elements: ";
-        for (int i = top; i >= 0; i--) {
-            cout << stack[i] << " ";
+    void peek() {
+        if (top == -1) {
+            cout << "Stack is empty" << endl;
+            return;
         }
-        cout << endl;
+
+        cout << arr[top] << endl;
     }
 
+    // Check empty
+    bool isEmpty() {
+        return top == -1;
+    }
+};
+
+
+int main() {
+    Stack s;
+
+    s.push(10);
+    s.push(20);
+    s.push(30);
+
+    s.peek();
+
+    s.pop();
+
+    s.peek();
+
+    cout << "Is stack empty? Ans: " << s.isEmpty() << endl;
     return 0;
 }
