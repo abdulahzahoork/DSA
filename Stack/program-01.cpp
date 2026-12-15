@@ -1,70 +1,76 @@
-// Stack in Array
+// Stack in array implementation
+
+// Stack operations: push, pop, peek, isEmpty, isFull, traverse
+
 
 #include <iostream>
 using namespace std;
+
 #define SIZE 5
 
 class Stack {
-private: 
-    int arr[SIZE];
     int top;
-
+    int arr[SIZE];
 public: 
     Stack() {
         top = -1;
     }
 
-    // Insert element
-    void push(int x) {
-        if (top == SIZE-1) {
-            cout << "Stack Overflow" << endl;
-            return;
-        } 
-
-        arr[++top] = x;
+    bool isFull() {
+        return top == SIZE - 1;
     }
 
-    // Remove element
-    void pop() {
-        if (top == -1) {
-            cout << "Stack Underflow" << endl;
-            return;
-        }
-
-        top--;
-    }
-
-    // Get the top element
-
-    void peek() {
-        if (top == -1) {
-            cout << "Stack is empty" << endl;
-            return;
-        }
-
-        cout << arr[top] << endl;
-    }
-
-    // Check empty
     bool isEmpty() {
         return top == -1;
+    }
+
+    void push(int x) {
+        if (isFull()) {
+            cout << "Stack Overflow\n";
+            return;
+        }
+        arr[++top] = x;
+        cout << x << " pushed to stack\n";
+    }
+
+    int pop() {
+        if (isEmpty()) {
+            cout << "Stack Underflow\n";
+            return -1; // Return -1 to indicate stack is empty
+        }
+        return arr[top--];
+    }
+
+    int peek() {
+        if (isEmpty()) {
+            cout << "Stack is empty\n";
+            return -1; // Return -1 to indicate stack is empty
+        }
+        return arr[top];
+    }
+
+    void traverse() {
+        if (isEmpty()) {
+            cout << "Stack is empty\n";
+            return;
+        }
+        cout << "Stack elements: ";
+        for (int i = top; i >= 0; i--) {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
     }
 };
 
 
 int main() {
     Stack s;
-
     s.push(10);
     s.push(20);
     s.push(30);
-
-    s.peek();
-
-    s.pop();
-
-    s.peek();
-
-    cout << "Is stack empty? Ans: " << s.isEmpty() << endl;
+    s.traverse();
+    cout << "Top element is: " << s.peek() << endl;
+    cout << "Popped element is: " << s.pop() << endl;
+    s.traverse();
     return 0;
 }
